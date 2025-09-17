@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Details (View Only)</title>
+  <style>
+    :root{
+      --bg:#f7f7fa;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#3f0c0c;
+      --border:#e5e7eb;
+      --radius:16px;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    .wrapper{
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .card{
+      width:min(820px, 100%);
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(0,0,0,.06);
+      overflow:hidden;
+    }
+    .card__header{
+      padding:18px 22px;
+      background:linear-gradient(90deg, var(--accent), #6b1a1a);
+      color:#fff;
+      font-weight:700;
+      letter-spacing:.3px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .card__body{
+      padding:20px 22px 10px;
+    }
+
+    /* Display-only "form" grid */
+    .view-form{
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap:14px 18px;
+    }
+
+    .field{
+      display:contents; /* label + value align as two columns */
+    }
+    .label{
+      color:var(--muted);
+      font-size:.95rem;
+      padding:10px 0;
+    }
+    .value{
+      padding:10px 12px;
+      background:#fafafa;
+      border:1px solid var(--border);
+      border-radius:10px;
+      min-height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .value .placeholder{
+      color:#9ca3af;
+      font-style:italic;
+    }
+
+    /* Helper badge styles for types */
+    .pill{
+      font-size:.75rem;
+      padding:.2rem .5rem;
+      border-radius:999px;
+      background:#f1f5f9;
+      border:1px solid #e2e8f0;
+      color:#475569;
+    }
+
+    .card__footer{
+      padding:14px 22px 22px;
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+    .btn--primary{
+      background:var(--accent);
+      border-color:transparent;
+      color:#fff;
+    }
+
+    /* --------- Media Query (Responsive) --------- */
+    @media (max-width: 640px){
+      .card__header{padding:16px;}
+      .card__body{padding:16px;}
+      .view-form{
+        grid-template-columns: 1fr; /* single column on small screens */
+      }
+      .label{
+        padding:6px 0 2px;
+        font-size:.9rem;
+      }
+      .value{
+        min-height:42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form action="{% url 'insert' %}" method="POST">
+       {% csrf_token %}
+  <div class="wrapper" >
+    <section class="card" aria-labelledby="student-heading">
+      <header class="card__header">
+        <span aria-hidden="true">🎓</span>
+        <h1 id="student-heading" style="margin:0;font-size:1.1rem;">Student Details (View Only)</h1>
+      </header>
+
+      <div class="card__body">
+        <div class="view-form" role="group" aria-labelledby="student-heading">
+          <!-- Student ID -->
+          <div class="field">
+            <div class="label">Student ID</div>
+            {{ empForm.eid}}
+        
+          </div>
+
+          <!-- Student Name -->
+          <div class="field">
+            <div class="label">Student Name</div>
+            {{ empForm.name}}
+          </div>
+
+          <!-- Student Age -->
+          <div class="field">
+            <div class="label">Student Age</div>
+           {{ empForm.age}}
+          </div>
+
+          <!-- Student Mobile -->
+          <div class="field">
+            <div class="label">Student Mobile</div>
+            {{ empForm.mobile}}
+          </div>
+
+          <!-- Student Email -->
+          <div class="field">
+            <div class="label">Student Email</div>
+            {{ empForm.email}}
+          </div>
+
+          <!-- Student City -->
+          <div class="field">
+            <div class="label">Student City</div>
+            {{ empForm.city}}
+          </div>
+        </div>
+      </div>
+
+      <footer class="card__footer">
+        <button class="btn" type="button" onclick="window.print()">Print</button>
+        <button type="submit" class="btn btn--primary">Done</button>
+
+      </footer>
+    </section>
+  </div>
+  </form>
+</body>
+</html>

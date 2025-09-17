@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Table (Responsive)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    h1 { margin-bottom: 12px; }
+
+    .table-wrap {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(20,30,60,0.06);
+      padding: 16px;
+    }
+
+    .scroll-x { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+    }
+
+    thead th {
+      text-align: left;
+      font-weight: 600;
+      padding: 12px 14px;
+      background: #f0f2f8;
+      border-bottom: 2px solid #eef2f7;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    tbody tr:hover td {
+      background: rgba(100,150,255,0.05);
+    }
+
+    .col-id { width: 72px; font-weight: 600; color: #0b57d0; }
+    .muted { color: #6b7280; font-size: 0.9rem; }
+
+    /* Buttons */
+    .btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-update {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-delete {
+      background: #dc2626;
+      color: white;
+    }
+    .btn-update:hover { background: #1d4ed8; }
+    .btn-delete:hover { background: #b91c1c; }
+
+    /* Mobile card view */
+    .cards { display: none; gap: 12px; margin-top: 8px; }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(20,30,60,0.05);
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .card .field { font-size: 0.95rem; }
+    .card .label { font-size: 0.8rem; color: #6b7280; }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .scroll-x { display: none; }
+      .cards { display: grid; }
+      h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Students</h1>
+
+  <div class="table-wrap">
+    <!-- Table view -->
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-id">ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Update</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+          <tr>
+            <th class="col-id">{{ emp.eid }}</th>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.age }}</td>
+            <td class="muted">{{ emp.mobile }}</td>
+            <td class="muted">{{ emp.email }}</td>
+            <td>{{ emp.city }}</td>
+            <td>
+            <a href="{% url 'edit' emp.eid %}">
+      <button class="btn btn-update">Update</button>
+  </a>
+  </td>      
+  <td>
+             <a href="{% url 'delete' emp.eid %}"><button class="btn btn-delete">Delete</button></a>
+             </td>
+            
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Card view for mobile -->
+    
+
+      
+      </div>
+    </div>
+  </div>
+</body>
+</html>

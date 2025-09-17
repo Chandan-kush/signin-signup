@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %} Signup {% endblock %}
+
+{% block content %}
+<div class="main_cantain">
+  <form method="POST" action="{% url 'signuppage' %}">
+    {% csrf_token %}
+    <i class="fa-solid fa-user-plus"></i>
+    <h1 class="h1_tag">Create Your Account</h1>
+    <p class="p_1">Join us today and get started</p>
+
+    <label>Username</label>
+    <input class="input_1" type="text" name="username" placeholder="Enter your Username">
+
+    <label>Email Address</label>
+    <input class="input_2" type="email" name="email" placeholder="Enter your email">
+
+    <label>Password</label>
+    <input class="input_3" type="password" name="password" placeholder="Enter your password">
+
+    <label>Confirm Password</label>
+    <input class="input_4" type="password" name="confirm_password" placeholder="Confirm your password">
+
+    <div class="input_main5">
+      <input type="checkbox"> I agree to the 
+      <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+    </div>
+
+    <button class="button_3" type="submit">Create Account</button>
+
+    <button type="button" class="button_1"><i  class="fab fa-google"></i> Continue with Google</button>
+    <button type="button" class="button_2"><i class="fab fa-facebook"></i> Continue with Facebook</button>
+
+    <div class="bottom_text">
+      Already have an account? <a href="/signin">Sign In</a>
+    </div>
+  </form>
+</div>
+
+<style>
+  .main_cantain{
+    background:white; border:1px solid #ccc; border-radius:15px;
+    width:100%; max-width:450px; padding:25px;
+    box-shadow:0 0 12px rgba(0,0,0,0.1);
+  }
+  .main_cantain i{font-size:45px; color:rgb(64,64,151); display:block; text-align:center; margin-bottom:10px;}
+  .h1_tag{text-align:center; font-size:22px; margin-bottom:5px;}
+  .p_1{text-align:center; font-size:13px; color:#555; margin-bottom:15px;}
+  label{font-size:14px; font-weight:bold; display:block; margin-bottom:5px;}
+  .input_1, .input_2, .input_3, .input_4{
+    width:100%; height:38px; border:1px solid #aaa;
+    border-radius:6px; padding-left:10px; margin-bottom:15px; font-size:14px;
+  }
+  .input_main5{font-size:13px; margin-bottom:15px;}
+  .input_main5 a{color:rgb(64,64,151); text-decoration:none;}
+  .button_3{
+    width:100%; height:42px; border:none; border-radius:6px;
+    background:rgb(101,101,208); color:white; font-size:16px;
+    cursor:pointer; margin-bottom:15px;
+  }
+  .button_1, .button_2{
+    display:flex; justify-content:center; align-items:center;
+    width:100%; height:40px; border:1px solid #aaa;
+    border-radius:6px; background:white; cursor:pointer;
+    margin-bottom:10px; font-size:14px;
+  }
+  .button_1 i{color:#db4437; margin-right:8px; font-size: 25px; padding-top: 8px;}
+  .button_2 i{color:#1877f2; margin-right:8px; font-size: 25px; padding-top: 9px;}
+  .bottom_text{text-align:center; font-size:13px; margin-top:10px;}
+  .bottom_text a{text-decoration:none; color:rgb(64,64,151); font-weight:bold;}
+
+  /* Responsive */
+  @media (max-width:600px){.main_cantain{max-width:95%; padding:15px;}}
+  @media (min-width:601px) and (max-width:900px){.main_cantain{max-width:70%;}}
+</style>
+{% endblock %}
